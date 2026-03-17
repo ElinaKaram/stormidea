@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stormldea · старт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #E0E0E0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            width: 100%;
+            background-color: #F5F5F5;
+            height: 65px;
+            position: relative;
+        }
+
+        .header-text {
+            position: absolute;
+            top: 12px;
+            left: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .main-title {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #4B0082;
+            text-transform: none;
+            line-height: 1;
+            margin: 0;
+            display: block;
+        }
+
+        .byline-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2px;
+        }
+
+        .byline {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.5rem;
+            font-weight: 400;
+            color: #9370DB;
+            text-transform: none;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .start-button {
+            font-family: 'Arial', sans-serif;
+            font-size: 7rem;
+            font-weight: 900;
+            color: #9370DB;
+            background: none;
+            border: none;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: 8px 8px 0 #4B0082, 16px 16px 10px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .start-button:hover {
+            transform: rotate(0deg) scale(1.05);
+            text-shadow: 6px 6px 0 #6A0DAD, 12px 12px 15px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                height: 50px;
+            }
+            .header-text {
+                top: 8px;
+                left: 20px;
+            }
+            .main-title {
+                font-size: 1.2rem;
+            }
+            .byline {
+                font-size: 0.4rem;
+            }
+            .start-button {
+                font-size: 4rem;
+                letter-spacing: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-text">
+            <span class="main-title">Stormldea</span>
+            <div class="byline-wrapper">
+                <span class="byline">by Astryx</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero">
+        <button class="start-button" onclick="window.location.href='categories.html'">Start!</button>
+    </main>
+</body>
+</html>

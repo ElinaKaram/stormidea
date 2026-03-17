@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StormIdea · Music Generator</title>
+    <style>
+        /* ТОТ ЖЕ CSS, ЧТО И В MOVIES.HTML */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e9e9e9;
+        }
+
+        .header {
+            width: 100%;
+            background-color: #F5F5F5;
+            height: 65px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .main-title {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #4B0082;
+            text-transform: none;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .byline-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2px;
+        }
+
+        .byline {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.5rem;
+            font-weight: 400;
+            color: #9370DB;
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu button {
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: #777;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu button:hover {
+            color: #6a2fbf;
+            text-shadow: 0 0 6px rgba(150,100,255,0.6);
+        }
+
+        .search {
+            width: 30px;
+            height: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .magnifier {
+            width: 14px;
+            height: 14px;
+            border: 2px solid #aaa;
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+            left: 5px;
+        }
+
+        .magnifier::after {
+            content: "";
+            width: 10px;
+            height: 2px;
+            background: #aaa;
+            position: absolute;
+            top: 14px;
+            left: 12px;
+            transform: rotate(45deg);
+        }
+
+        .generator-section {
+            background: #e9e9e9;
+            padding: 60px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .generator-box {
+            background: white;
+            width: 80%;
+            max-width: 1100px;
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .generator-box h2 {
+            color: #7a4db3;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 14px;
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+            line-height: 1.5;
+        }
+
+        .generator-input {
+            display: flex;
+            border: 2px solid #a56bc0;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+
+        .generator-input input {
+            flex: 1;
+            border: none;
+            padding: 18px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .generator-input button {
+            background: #a56bc0;
+            border: none;
+            color: white;
+            padding: 0 40px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .generator-input button:hover {
+            background: #8f57b0;
+        }
+
+        .bottom-text {
+            margin-top: 15px;
+            color: #888;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .results-section {
+            background: #e9e9e9;
+            padding: 40px 0 80px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .results-container {
+            width: 80%;
+            max-width: 1100px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .result-box {
+            flex: 2;
+            background: #dcdcdc;
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-inner {
+            background: #ececec;
+            border-radius: 15px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #777;
+            font-weight: 600;
+            margin-top: 10px;
+            min-height: 200px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .options-box {
+            flex: 1;
+        }
+
+        .options-box h3 {
+            text-align: right;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .option {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .option span {
+            font-weight: 600;
+            color: #555;
+            min-width: 120px;
+        }
+
+        .option small {
+            color: #777;
+            font-size: 14px;
+            text-align: right;
+            max-width: 70%;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                height: 50px;
+                padding: 0 20px;
+            }
+            .main-title {
+                font-size: 1.2rem;
+            }
+            .byline {
+                font-size: 0.4rem;
+            }
+            .menu {
+                display: none;
+            }
+            .results-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-text">
+            <span class="main-title" onclick="window.location.href='index.html'">Stormldea</span>
+            <div class="byline-wrapper">
+                <span class="byline">by Astryx</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <button onclick="window.location.href='color.html'">Colors ></button>
+            <button onclick="window.location.href='movies.html'">Movies&TVShows ></button>
+            <button onclick="window.location.href='music.html'">Music ></button>
+            <button>Podcast ></button>
+            <button>Sport ></button>
+            <button>Cooking ></button>
+            <button>Games ></button>
+            <button>Books ></button>
+            <button>Walks ></button>
+            <button>Hobbies ></button>
+        </nav>
+
+        <div class="search" onclick="window.location.href='categories.html'">
+            <div class="magnifier"></div>
+        </div>
+    </header>
+
+    <section class="generator-section">
+        <div class="generator-box">
+            <h2>Music Generator</h2>
+            <p class="description">
+                Discover new music every time! Press Generate to get a random song or artist
+                you might love.
+            </p>
+            <div class="generator-input">
+                <input type="text" placeholder="Your random music..." id="musicInput" readonly>
+                <button onclick="generateMusic()">Generate!</button>
+            </div>
+            <p class="bottom-text">
+                Create. Explore. Inspire. Generate endless music with one click.
+            </p>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <div class="results-container">
+            <div class="result-box">
+                <div class="result-inner" id="musicResult">
+                    Your generated result appears here
+                </div>
+            </div>
+
+            <div class="options-box">
+                <h3>Looking for something different?</h3>
+                <div class="option" onclick="filterMusic('rock')">
+                    <span>Rock</span>
+                    <small>Electric guitars, drums, and powerful vocals</small>
+                </div>
+                <div class="option" onclick="filterMusic('pop')">
+                    <span>Pop</span>
+                    <small>Catchy melodies and mainstream hits</small>
+                </div>
+                <div class="option" onclick="filterMusic('hiphop')">
+                    <span>Hip-Hop</span>
+                    <small>Rhythmic beats and lyrical flow</small>
+                </div>
+                <div class="option" onclick="filterMusic('jazz')">
+                    <span>Jazz</span>
+                    <small>Smooth improvisation and soulful sounds</small>
+                </div>
+                <div class="option" onclick="filterMusic('electronic')">
+                    <span>Electronic</span>
+                    <small>Synthesizers, beats, and digital sounds</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const music = {
+            rock: ['Queen - Bohemian Rhapsody', 'Led Zeppelin - Stairway to Heaven', 'Nirvana - Smells Like Teen Spirit', 'AC/DC - Back in Black', 'The Beatles - Hey Jude'],
+            pop: ['Michael Jackson - Thriller', 'Taylor Swift - Shake It Off', 'Ed Sheeran - Shape of You', 'Madonna - Like a Virgin', 'Lady Gaga - Bad Romance'],
+            hiphop: ['Eminem - Lose Yourself', 'Kendrick Lamar - Humble', 'Drake - God\'s Plan', 'Jay-Z - Empire State of Mind', 'Snoop Dogg - Drop It Like It\'s Hot'],
+            jazz: ['Miles Davis - Kind of Blue', 'John Coltrane - My Favorite Things', 'Louis Armstrong - What a Wonderful World', 'Frank Sinatra - Fly Me To The Moon', 'Duke Ellington - Take The A Train'],
+            electronic: ['Daft Punk - Around the World', 'The Chemical Brothers - Hey Boy Hey Girl', 'Skrillex - Bangarang', 'Deadmau5 - Strobe', 'Calvin Harris - Summer']
+        };
+
+        let currentGenre = 'all';
+
+        function generateMusic() {
+            let song;
+            if (currentGenre === 'all') {
+                const allMusic = Object.values(music).flat();
+                song = allMusic[Math.floor(Math.random() * allMusic.length)];
+            } else {
+                const genreMusic = music[currentGenre] || music.rock;
+                song = genreMusic[Math.floor(Math.random() * genreMusic.length)];
+            }
+            
+            document.getElementById('musicInput').value = song;
+            document.getElementById('musicResult').innerHTML = song;
+        }
+
+        function filterMusic(genre) {
+            currentGenre = genre;
+            generateMusic();
+        }
+
+        window.onload = generateMusic;
+    </script>
+</body>
+</html>
